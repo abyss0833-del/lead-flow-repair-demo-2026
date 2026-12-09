@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeadFlow — Working Demo</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#172433;background:#f5f7fb}
+    *{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}
+    .wrap{max-width:1180px;margin:auto;padding:0 22px}.top{background:#10243b;color:#fff;padding:23px 0 28px}
+    .toprow,.sectionhead,.toolbar,.lead-top,.row-actions,.metric-top,.report-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    h1{font-size:27px;letter-spacing:-.04em;margin:4px 0 5px}h2{font-size:18px;letter-spacing:-.025em;margin:0}h3{font-size:14px;margin:0}
+    p{margin:0}.sub{color:#a9bbcd;font-size:13px}.badge{display:inline-block;padding:5px 9px;background:#214c70;color:#bde8ff;border:1px solid #46708f;border-radius:100px;font-size:10px;font-weight:800;letter-spacing:.1em}
+    .note{font-size:12px;color:#b9cce0;max-width:440px;text-align:right;line-height:1.5}.main{padding-top:25px;padding-bottom:40px}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}.metric,.panel{background:#fff;border:1px solid #e3e8ef;border-radius:14px;box-shadow:0 4px 18px rgba(23,41,61,.035)}
+    .metric{padding:17px 18px}.metric span{color:#657588;font-size:12px;font-weight:650}.metric strong{display:block;font-size:29px;letter-spacing:-.05em;margin-top:8px}.metric em{font-size:11px;color:#738396;font-style:normal}
+    .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(310px,1fr);gap:18px}.panel{padding:20px}.sectionhead{margin-bottom:17px}.eyebrow{font-size:11px;color:#1d719f;letter-spacing:.1em;font-weight:850;text-transform:uppercase;margin-bottom:5px}
+    .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:12px;color:#4e5d6c;font-weight:650;margin-bottom:6px}.field{margin-bottom:12px}
+    input,select,textarea{width:100%;border:1px solid #d7e0e9;border-radius:8px;padding:10px 11px;background:#fff;color:#1d2c3b;outline:none;font-size:13px}input:focus,select:focus,textarea:focus{border-color:#2379af;box-shadow:0 0 0 3px #2379af1d}textarea{resize:vertical;min-height:72px}
+    .btn{border:0;border-radius:8px;background:#176da0;color:white;font-size:12px;font-weight:750;padding:10px 13px}.btn:hover{background:#0e5c8b}.btn.secondary{background:#edf3f8;color:#255571}.btn.secondary:hover{background:#daeaf5}.btn.quiet{background:transparent;color:#537189;border:1px solid #d8e2ea}.btn.small{padding:7px 9px;font-size:11px}
+    .msg{min-height:20px;font-size:12px;margin-top:11px;color:#1d7150}.msg.warn{color:#a45b18}.flow{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.flow span{font-size:10px;padding:6px 8px;border-radius:7px;background:#eef4f8;color:#41637b;font-weight:700}.flow b{color:#91a5b5;align-self:center}
+    .alertitem{border:1px solid #f3dcc3;background:#fff9f0;border-radius:9px;padding:11px 12px;margin-bottom:9px}.alertitem strong{display:block;font-size:12px;color:#7b4516}.alertitem p{font-size:11px;color:#835c3b;margin:3px 0 8px}.empty{font-size:12px;color:#718093;padding:12px 0}
+    .below{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(310px,1fr);gap:18px;margin-top:18px}.toolbar{margin:12px 0 15px}.toolbar input{max-width:250px}.toolbar select{max-width:140px}
+    .table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;color:#8492a0;font-size:10px;text-transform:uppercase;letter-spacing:.065em;padding:0 9px 11px;border-bottom:1px solid #e6ecf1;white-space:nowrap}td{padding:12px 9px;border-bottom:1px solid #eef2f5;vertical-align:middle}tr:last-child td{border-bottom:0}.leadname{font-weight:800;color:#203244}.muted{font-size:11px;color:#8492a0;margin-top:3px}.status{font-size:10px;font-weight:800;padding:5px 8px;border-radius:30px;white-space:nowrap}.new{background:#eaf3ff;color:#1a62a6}.contacted{background:#e8f7f1;color:#1a7858}.closed{background:#edf0f4;color:#65717c}.overdue{background:#fff0df;color:#a65c16}.table-select{padding:6px 7px;min-width:95px;font-size:11px}.table-btn{border:1px solid #d7e2ea;background:white;border-radius:6px;padding:6px 7px;color:#255f86;font-size:11px;font-weight:700;white-space:nowrap}
+    .reportrow{margin:15px 0}.reportrow .metric-top{font-size:12px;color:#496071}.track{height:8px;background:#edf2f6;border-radius:100px;margin-top:7px;overflow:hidden}.track i{display:block;height:100%;background:#45a8c6;border-radius:100px}.divider{border:0;border-top:1px solid #e9eef2;margin:19px 0}.activity{max-height:175px;overflow:auto}.activity p{font-size:11px;line-height:1.5;color:#556778;margin-bottom:10px}.activity time{color:#9aa9b6;margin-right:6px}.foot{font-size:11px;color:#8192a1;line-height:1.5;margin-top:16px}
+    @media(max-width:850px){.grid,.below{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.note{display:none}}@media(max-width:520px){.wrap{padding:0 14px}.metrics{gap:8px}.metric{padding:13px}.formgrid{grid-template-columns:1fr}.toolbar{flex-wrap:wrap}.toolbar input,.toolbar select{max-width:none}.panel{padding:15px}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap toprow"><div><span class="badge">INTERACTIVE DEMO · FICTIONAL DATA</span><h1>LeadFlow</h1><p class="sub">A clear path from new inquiry to timely follow-up.</p></div><p class="note">Local browser prototype. No CRM connection, real messages, customer data, or external transmission.</p></div></header>
+  <main class="wrap main">
+    <div class="metrics" aria-label="Overview">
+      <div class="metric"><span>Total inquiries</span><strong id="total">0</strong><em>In this demo workspace</em></div>
+      <div class="metric"><span>Open leads</span><strong id="open">0</strong><em>New or contacted</em></div>
+      <div class="metric"><span>Needs attention</span><strong id="late">0</strong><em>New for over 2 hours</em></div>
+      <div class="metric"><span>Contacted rate</span><strong id="rate">0%</strong><em>Contacted or closed</em></div>
+    </div>
+    <div class="grid">
+      <section class="panel"><div class="sectionhead"><div><div class="eyebrow">01 · Intake</div><h2>Add an inquiry</h2></div><button class="btn quiet small" id="reset" type="button">Reset demo</button></div>
+        <form id="lead-form"><div class="formgrid"><div class="field"><label for="name">Contact name</label><input id="name" name="name" required maxlength="80" placeholder="Jordan Lee"></div><div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required maxlength="120" placeholder="jordan@example.com"></div></div>
+          <div class="formgrid"><div class="field"><label for="company">Company</label><input id="company" name="company" required maxlength="100" placeholder="Northstar Studio"></div><div class="field"><label for="source">Source</label><select id="source" name="source"><option>Website</option><option>Referral</option><option>LinkedIn</option><option>Event</option></select></div></div>
+          <div class="field"><label for="request">What do they need?</label><textarea id="request" name="request" required maxlength="300" placeholder="A short description of the request"></textarea></div><button class="btn" type="submit">Add inquiry →</button><p class="msg" id="form-msg" role="status" aria-live="polite"></p>
+        </form><div class="flow"><span>Receive</span><b>→</b><span>Check duplicates</span><b>→</b><span>Assign owner</span><b>→</b><span>Track response</span></div>
+      </section>
+      <section class="panel"><div class="eyebrow">02 · Response SLA</div><div class="sectionhead"><h2>Needs attention</h2><span class="status overdue" id="alert-count">0 overdue</span></div><div id="alerts"></div><p class="foot">The 2-hour rule is a demo setting. “Send reminder” records an internal simulation only; it sends no email or SMS.</p></section>
+    </div>
+    <div class="below"><section class="panel"><div class="eyebrow">03 · Pipeline</div><h2>Lead queue</h2><div class="toolbar"><input id="search" type="search" placeholder="Search company or contact" aria-label="Search leads"><select id="filter" aria-label="Filter leads"><option value="all">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option></select></div><div class="table-wrap"><table><thead><tr><th>Lead</th><th>Source</th><th>Owner</th><th>Response</th><th>Action</th></tr></thead><tbody id="lead-rows"></tbody></table></div></section>
+      <section class="panel"><div class="eyebrow">04 · Reporting</div><h2>Source breakdown</h2><div id="source-report"></div><hr class="divider"><div class="report-title"><h3>Activity log</h3><span class="muted">Newest first</span></div><div class="activity" id="activity"></div></section></div>
+  </main>
+  <script>
+  (()=>{
+    const KEY='leadflow-demo-v1', owners=['Avery','Morgan','Taylor'];
+    const $=s=>document.querySelector(s);
+    const id=()=> (globalThis.crypto?.randomUUID?.() || String(Date.now()+Math.random()));
+    const ago=h=>new Date(Date.now()-h*3600000).toISOString();
+    const sample=()=>({nextOwner:0, duplicateAttempts:0, leads:[
+      {id:id(),name:'Maya Chen',email:'maya@northstar.example',company:'Northstar Studio',source:'Website',request:'Need help organizing new inbound leads.',owner:'Avery',status:'new',receivedAt:ago(4.5),reminders:0},
+      {id:id(),name:'Owen Brooks',email:'owen@harbor.example',company:'Harbor Advisory',source:'Referral',request:'Looking for a proposal process review.',owner:'Morgan',status:'contacted',receivedAt:ago(6),reminders:0},
+      {id:id(),name:'Riley Park',email:'riley@cedar.example',company:'Cedar Partners',source:'LinkedIn',request:'Can we schedule an introduction?',owner:'Taylor',status:'new',receivedAt:ago(0.5),reminders:0},
+      {id:id(),name:'Alex Rivera',email:'alex@atlas.example',company:'Atlas Research',source:'Event',request:'We want to review our lead pipeline.',owner:'Avery',status:'closed',receivedAt:ago(28),reminders:0},
+      {id:id(),name:'Sam Patel',email:'sam@peak.example',company:'Peak Works',source:'Website',request:'Our contact form replies are slow.',owner:'Morgan',status:'new',receivedAt:ago(2.7),reminders:0}
+    ],events:[{time:ago(0.1),text:'Demo workspace loaded with fictional inquiries.'}]});
+    let state;try{state=JSON.parse(localStorage.getItem(KEY))}catch{};
+    if(!state || !Array.isArray(state.leads) || !Array.isArray(state.events))state=sample();
+    const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+    const log=text=>{state.events.unshift({time:new Date().toISOString(),text});state.events=state.events.slice(0,25)};
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const late=l=>l.status==='new' && (Date.now()-new Date(l.receivedAt).getTime())>7200000;
+    const date=s=>new Date(s).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+    const setMsg=(s,warn=false)=>{const m=$('#form-msg');m.textContent=s;m.className='msg'+(warn?' warn':'')};
+    function render(){
+      const n=state.leads.length, overdue=state.leads.filter(late), responded=state.leads.filter(l=>l.status!=='new').length;
+      $('#total').textContent=n;$('#open').textContent=state.leads.filter(l=>l.status!=='closed').length;$('#late').textContent=overdue.length;$('#rate').textContent=n?Math.round(responded/n*100)+'%':'0%';
+      $('#alert-count').textContent=overdue.length+' overdue';
+      $('#alerts').innerHTML=overdue.length?overdue.map(l=>`<div class="alertitem"><strong>${esc(l.company)} · ${esc(l.name)}</strong><p>Received ${esc(date(l.receivedAt))} · Owner: ${esc(l.owner)}${l.reminders?' · '+l.reminders+' reminder(s) logged':''}</p><button class="btn secondary small reminder" data-id="${esc(l.id)}" type="button">Send reminder (demo)</button></div>`).join(''):'<p class="empty">All new inquiries are within the response window.</p>';
+      const q=$('#search').value.trim().toLowerCase(),f=$('#filter').value;
+      const visible=state.leads.filter(l=>(f==='all'||l.status===f)&&(!q||(l.company+' '+l.name+' '+l.email).toLowerCase().includes(q)));
+      $('#lead-rows').innerHTML=visible.length?visible.map(l=>`<tr><td><div class="leadname">${esc(l.company)}</div><div class="muted">${esc(l.name)} · ${esc(l.email)}</div><div class="muted" title="${esc(l.request)}">${esc(l.request.slice(0,48))}${l.request.length>48?'…':''}</div></td><td>${esc(l.source)}<div class="muted">${esc(date(l.receivedAt))}</div></td><td><select class="table-select owner" data-id="${esc(l.id)}" aria-label="Owner for ${esc(l.company)}">${owners.map(o=>`<option ${o===l.owner?'selected':''}>${o}</option>`).join('')}</select></td><td><span class="status ${late(l)?'overdue':esc(l.status)}">${late(l)?'Overdue':esc(l.status[0].toUpperCase()+l.status.slice(1))}</span></td><td>${l.status==='new'?`<button class="table-btn contacted-btn" data-id="${esc(l.id)}">Mark contacted</button>`:l.status==='contacted'?`<button class="table-btn close-btn" data-id="${esc(l.id)}">Close</button>`:'<span class="muted">Complete</span>'}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">No matching inquiries.</td></tr>';
+      const counts=Object.fromEntries(['Website','Referral','LinkedIn','Event'].map(s=>[s,state.leads.filter(l=>l.source===s).length]));
+      $('#source-report').innerHTML=Object.entries(counts).map(([s,c])=>`<div class="reportrow"><div class="metric-top"><span>${s}</span><b>${c}</b></div><div class="track"><i style="width:${n?c/n*100:0}%"></i></div></div>`).join('');
+      $('#activity').innerHTML=state.events.length?state.events.map(e=>`<p><time>${esc(date(e.time))}</time>${esc(e.text)}</p>`).join(''):'<p class="empty">No activity yet.</p>';
+      save();
+    }
+    $('#lead-form').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.currentTarget);const name=String(fd.get('name')).trim(),email=String(fd.get('email')).trim().toLowerCase(),company=String(fd.get('company')).trim(),source=String(fd.get('source')),request=String(fd.get('request')).trim();if(!name||!email||!company||!request)return;
+      const existing=state.leads.find(l=>l.email.toLowerCase()===email);if(existing){state.duplicateAttempts++;log(`Duplicate blocked for ${company} (${email}); existing lead: ${existing.company}.`);setMsg('Duplicate blocked: this email already exists in the demo queue.',true);render();return}
+      const owner=owners[state.nextOwner%owners.length];state.nextOwner++;state.leads.unshift({id:id(),name,email,company,source,request,owner,status:'new',receivedAt:new Date().toISOString(),reminders:0});log(`New inquiry from ${company} assigned to ${owner}.`);e.currentTarget.reset();setMsg(`Added and assigned to ${owner}.`);render();});
+    $('#reset').addEventListener('click',()=>{state=sample();$('#search').value='';$('#filter').value='all';$('#lead-form').reset();setMsg('Demo reset to fictional sample data.');render()});
+    $('#search').addEventListener('input',render);$('#filter').addEventListener('change',render);
+    document.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const l=state.leads.find(x=>x.id===b.dataset.id);if(!l)return;if(b.classList.contains('reminder')){l.reminders++;log(`Simulated internal reminder to ${l.owner} for ${l.company}.`)}else if(b.classList.contains('contacted-btn')){l.status='contacted';log(`${l.company} marked contacted by ${l.owner}.`)}else if(b.classList.contains('close-btn')){l.status='closed';log(`${l.company} closed.`)}render()});
+    document.addEventListener('change',e=>{if(!e.target.matches('.owner'))return;const l=state.leads.find(x=>x.id===e.target.dataset.id);if(!l)return;const old=l.owner;l.owner=e.target.value;log(`${l.company} reassigned from ${old} to ${l.owner}.`);render()});
+    render();
+  })();
+  </script>
+</body>
+</html>
